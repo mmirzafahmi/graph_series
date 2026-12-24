@@ -1,0 +1,17 @@
+services:
+  neo4j:
+    image: neo4j:2026.11.0
+    container_name: graph-series
+    ports:
+      # 127.0.0.1 keeps the database reachable from this computer only.
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    environment:
+      # No password: fine for local sample data, never for anything else.
+      NEO4J_AUTH: "none"
+    volumes:
+      - ./data:/import
+      - neo4j-data:/data
+
+volumes:
+  neo4j-data:
